@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بنك الأسئلة الإلكتروني - امتحان الليبيدات</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #2c3e50, #4a6491);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+        
+        .code-section {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .code-input {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        input[type="text"] {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="text"]:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #2980b9;
+        }
+        
+        .message {
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            display: none;
+        }
+        
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .exam-section {
+            display: none;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        
+        .question-container {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .question-container:last-child {
+            border-bottom: none;
+        }
+        
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .option {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .option:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .option.selected {
+            background-color: #e1f5fe;
+            border-color: #3498db;
+        }
+        
+        .option input {
+            margin-top: 3px;
+        }
+        
+        .image-section {
+            margin: 15px 0;
+            padding: 15px;
+            border: 2px dashed #3498db;
+            border-radius: 5px;
+            background-color: #f8f9fa;
+        }
+        
+        .image-section p {
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .image-container {
+            margin: 15px 0;
+            text-align: center;
+            min-height: 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .question-image {
+            max-width: 100%;
+            max-height: 300px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .default-image {
+            max-width: 100%;
+            max-height: 300px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .paste-instruction {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .nav-btn {
+            background-color: #3498db;
+            padding: 10px 20px;
+        }
+        
+        .nav-btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .submit-section {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .submit-btn {
+            background-color: #27ae60;
+            padding: 15px 30px;
+            font-size: 18px;
+        }
+        
+        .submit-btn:hover {
+            background-color: #219653;
+        }
+        
+        .results-section {
+            display: none;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        
+        .score {
+            text-align: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        
+        .score-value {
+            font-size: 36px;
+            font-weight: bold;
+            color: #3498db;
+            display: block;
+            margin-top: 10px;
+        }
+        
+        .recommendations {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        
+        .recommendations h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .answers-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .answers-table th, .answers-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+        
+        .answers-table th {
+            background-color: #f2f2f2;
+        }
+        
+        .correct {
+            background-color: #d4edda;
+        }
+        
+        .incorrect {
+            background-color: #f8d7da;
+        }
+        
+        .restart-btn {
+            background-color: #e74c3c;
+            margin-top: 20px;
+        }
+        
+        .restart-btn:hover {
+            background-color: #c0392b;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        
+        .question-counter {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 18px;
+            color: #2c3e50;
+        }
+        
+        .progress-container {
+            width: 100%;
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: #3498db;
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            h2 {
+                font-size: 20px;
+            }
+            
+            .question-text {
+                font-size: 16px;
+            }
+            
+            .navigation {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .nav-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>بنك الأسئلة الإلكتروني - امتحان الليبيدات</h1>
+            <p>الدخنار الإلكتروني الثالث - مسئوليات تركيب البروتينات والليبيدات</p>
+            <p>الاستاذ: حسام عباش</p>
+        </header>
+        
+        <section class="code-section">
+            <h2>أدخل رمز الدخول</h2>
+            <div class="code-input">
+                <input type="text" id="access-code" placeholder="أدخل رمز الدخول (مثال: ZARA200)" autocomplete="off">
+                <button id="start-exam">بدء الامتحان</button>
+            </div>
+            <div id="code-message" class="message"></div>
+        </section>
+        
+        <section class="exam-section" id="exam-section">
+            <h2>امتحان الليبيدات</h2>
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <div class="question-counter" id="question-counter">السؤال 1 من 20</div>
+            
+            <div class="question-container" id="question-container">
+                <!-- سيتم عرض الأسئلة هنا بشكل منفصل -->
+            </div>
+            
+            <div class="navigation">
+                <button class="nav-btn" id="prev-btn">السؤال السابق</button>
+                <button class="nav-btn" id="next-btn">السؤال التالي</button>
+            </div>
+            
+            <div class="submit-section">
+                <button class="submit-btn" id="submit-exam">تسليم الإجابات</button>
+            </div>
+        </section>
+        
+        <section class="results-section" id="results-section">
+            <h2>نتيجة الامتحان</h2>
+            <div class="score">
+                <span>درجتك:</span>
+                <span class="score-value" id="score-value">0/20</span>
+            </div>
+            
+            <table class="answers-table">
+                <thead>
+                    <tr>
+                        <th>رقم السؤال</th>
+                        <th>إجابتك</th>
+                        <th>الإجابة الصحيحة</th>
+                        <th>التقييم</th>
+                    </tr>
+                </thead>
+                <tbody id="answers-body">
+                    <!-- سيتم ملء هذا الجدول بالنتائج -->
+                </tbody>
+            </table>
+            
+            <div class="recommendations">
+                <h3>التوصيات:</h3>
+                <p id="recommendations-text">سيتم عرض التوصيات هنا بناءً على أدائك في الامتحان.</p>
+            </div>
+            
+            <div style="text-align: center;">
+                <button class="restart-btn" id="restart-exam">إعادة الامتحان</button>
+            </div>
+        </section>
+        
+        <footer>
+            <p>© 2023 - بنك الأسئلة الإلكتروني - امتحان الليبيدات</p>
+        </footer>
+    </div>
+
+    <script>
+        // الأسئلة
+        const questions = [
+            {
+                id: 1,
+                text: "يوصف التسلسل الخطي للحموض الامينية في سلسلة عديد البيئيد بأنه:",
+                options: [
+                    { value: "a", text: "التركيب الأولى" },
+                    { value: "b", text: "التركيب الثانوي" },
+                    { value: "c", text: "التركيب الثلاثي" },
+                    { value: "d", text: "التركيب الرباعي" }
+                ],
+                hasImage: false
+            },
+            {
+                id: 2,
+                text: "تتكون الرابطة البيئيدية في سلسلة عديد البيئيد بعد نزع جزء ماء بين ذرتي:",
+                options: [
+                    { value: "a", text: "ذرة النيتروجين وذرة الكربون" },
+                    { value: "b", text: "ذرة النيتروجين وذرة الهيدروجين" },
+                    { value: "c", text: "ذرة الهيدروجين وذرة الكربون" },
+                    { value: "d", text: "ذرة الاكسجين وذرة الهيدروجين" }
+                ],
+                hasImage: false
+            },
+            {
+                id: 3,
+                text: "تكون الرابطة الهيدروجينية في حلزون الفا بين ذرة في حمض اميني وذرة أخرى كما يلي:",
+                options: [
+                    { value: "a", text: "ذرة اكسجين في الحمض الأول وذرة هيدروجين في حمض آخر يبعد 5 حموض امينية عن الأول" },
+                    { value: "b", text: "ذرة اكسجين في الحمض الأول وذرة نيتروجين في حمض آخر يبعد 4 حموض امينية عن الأول" },
+                    { value: "c", text: "ذرة اكسجين في الحمض الأول وذرة هيدروجين في حمض آخر يبعد 4 حموض امينية عن الأول" },
+                    { value: "d", text: "ذرة اكسجين في الحمض الأول وذرة اكسجين في حمض آخر يبعد 5 حموض امينية عن الأول" }
+                ],
+                hasImage: false
+            },
+            {
+                id: 4,
+                text: "ينتج التركيب الثانوي للبروتين من:",
+                options: [
+                    { value: "a", text: "التقاف سلسلة عديد بيئيد واحدة على شكل حلزوني او صفائحي" },
+                    { value: "b", text: "التقاف سلسلتي عديد بيئيد على شكل حلزوني او صفائحي" },
+                    { value: "c", text: "التقاف سلسلة عديد بيئيد واحدة على شكل حلزوني فقط" },
+                    { value: "d", text: "طي التراكيب الأولية على شكل صفائحي او حلزوني" }
+                ],
+                hasImage: false
+            },
+            {
+                id: 5,
+                text: "يسمى البروتين الذي يحمل الاكسجين في العضلات ويتبع للمستوى البروتيني بالترتيب:",
+                options: [
+                    { value: "a", text: "هيموغلوبين / التركيب الرباعي" },
+                    { value: "b", text: "هيموغلوبين / التركيب الثلاثي" },
+                    { value: "c", text: "ميوغلوبين / التركيب الثلاثي" },
+                    { value: "d", text: "ميوغلوبين / التركيب الثانوي" }
+                ],
+                hasImage: false
+            },
+            {
+                id: 6,
+                text: "ادرس الشكل المجاور والذي يمثل أحد مستويات تركيب البروتين ثم اجب عما يلي: ماذا يمثل هذا التركيب وما دلالة الرمز س والرمز ص بالترتيب",
+                options: [
+                    { value: "a", text: "تركيب ثلاثي / الطرف N, الطرف C" },
+                    { value: "b", text: "تركيب ثلاثي / الطرف N, الطرف C" },
+                    { value: "c", text: "تركيب ثانوي / الطرف N, الطرف C" },
+                    { value: "d", text: "تركيب ثانوي / الطرف C, الطرف N" }
+                ],
+                hasImage: true,
+                defaultImage: "https://i.ibb.co/fzCK7cFz/download.png"
+            },
+            {
+                id: 7,
+                text: "ادرس الشكل المجاور والذي يمثل أحد مستويات تركيب البروتين ثم اجب عما يلي: ماذا يمثل هذا التركيب وما دلالة الرقم 1 والرقم 2 بالترتيب",
+                options: [
+                    { value: "a", text: "تركيب ثلاثي / حلزون بينا صفيحة الفا" },
+                    { value: "b", text: "تركيب ثانوي / حلزون بينا صفيحة الفا" },
+                    { value: "c", text: "تركيب ثانوي / حلزون الفا صفيحة بينا" },
+                    { value: "d", text: "تركيب ثلاثي / حلزون الفا صفيحة بينa" }
+                ],
+                hasImage: true
+            },
+            {
+                id: 8,
+                text: "يعتبر الكولاجين من مستوى تركيب البروتين معين ويحتوي على عدد من سالسل عديد الببتيد كما يلي:",
+                options: [
+                    { value: "a", text: "التركيب الرباعي 3 / سالسل عديد ببتيد" },
+                    { value: "b", text: "التركيب الرباعي 4 / سالسل عديد ببتيد" },
+                    { value: "c", text: "التركيب الرباعي 1 / سالسل عديد ببتيد واحدة" },
+                    { value: "d", text: "التركيب الرباعي 2 / سالسل عديد ببتيد" }
+                ],
+                hasImage: false
+            },
+            {
+                id: 9,
+                text: "تمتاز البروتينات الكروية بما يلي ومستوى تركيبها كما يلي بالترتيب:",
+                options: [
+                    { value: "a", text: "تذوب في الماء لان سالسلها الجانبية القطبية باتجاه الداخل / تركيبها ثلاثي او رباعي" },
+                    { value: "b", text: "تذوب في الماء لان سالسلها الجانبية القطبية باتجاه الداخل / تركيبها ثلاثي او ثانوي" },
+                    { value: "c", text: "تذوب في الماء لان سالسلها الجانبية القطبية باتجاه الخارج / تركيبها ثلاثي او ثانوي" },
+                    { value: "d", text: "تذوب في الماء لان سالسلها الجانبية القطبية باتجاه الخارج / تركيبها ثلاثي او رباعي" }
+                ],
+                hasImage: false
+            },
+            {
+                id: 10,
+                text: "من الامثلة على فحوصات للدم تبين وجود خلل في الكبد:",
+                options: [
+                    { value: "a", text: "فحص ALT" },
+                    { value: "b", text: "فحص CBC" },
+                    { value: "c", text: "فحص الهيموغلوبين" },
+                    { value: "d", text: "فحص DNA" }
+                ],
+                hasImage: false
+            },
+            {
+                id: 11,
+                text: "يتكون الحمض الذهني الغير مشبع من:",
+                options: [
+                    { value: "a", text: "مجموعة كربوكسيل وسلسلة هيدروكربونية جميع الروابط فيها أحادية" },
+                    { value: "b", text: "مجموعة كربوكسيل وسلسلة هيدروكربونية تحتوي على الأقل رابطة ثنائية" },
+                    { value: "c", text: "مجموعة امين وسلسلة هيدروكربونية جميع الروابط فيها أحادية" },
+                    { value: "d", text: "مجموعة امين وسلسلة هيدروكربونية جميع الروابط فيها ثنائية" }
+                ],
+                hasImage: false
+            },
+            {
+                id: 12,
+                text: "عدد جزينات الغليسرول وعدد جزينات الماء المنزوعة بالترتيب عند تكوين 5 دهون ثلاثية:",
+                options: [
+                    { value: "a", text: "5,5" },
+                    { value: "b", text: "10,5" },
+                    { value: "c", text: "15,5" },
+                    { value: "d", text: "20,5" }
+                ],
+                hasImage: false
+            },
+            {
+                id: 13,
+                text: "عدد الروابط الاسترية المتكونة لبناء 10 دهون ثلاثية هي:",
+                options: [
+                    { value: "a", text: "10" },
+                    { value: "b", text: "20" },
+                    { value: "c", text: "5" },
+                    { value: "d", text: "30" }
+                ],
+                hasImage: false
+            },
+            {
+                id: 14,
+                text: "لتكون جزئيات الدفون المفسفرة كما يلي:",
+                options: [
+                    { value: "a", text: "ارتباط جزء غليسرو مح مجموعة فوسفات لتكوين رأس قطبي ومع حمضان دهنيان لتكوين ذيلان قطبيان" },
+                    { value: "b", text: "ارتباط جزء غليسرو مح مجموعة فوسفات لتكوين رأس قطبي ومع حمضان دهنيان لتكوين ذيلان غير قطبيان" },
+                    { value: "c", text: "ارتباط جزء غليسرو مح مجموعة فوسفات لتكوين رأس غير قطبي ومع حمضان دهنيان لتكوين ذيلان قطبيان" },
+                    { value: "d", text: "ارتباط جزء غليسرو مح مجموعة فوسفات لتكوين رأس غير قطبي ومع حمضان دهنيان لتكوين ذيلان غير قطبيان" }
+                ],
+                hasImage: false
+            },
+            {
+                id: 15,
+                text: "بعد الهومون الذي ينظم عمل الوحدة الانبوبية الكلوية مثلاً على ويدخل في تركيبه:",
+                options: [
+                    { value: "a", text: "الحموض الذهنية / حمض البالميتك" },
+                    { value: "b", text: "الدفون الثلاثية / السمن النباتي" },
+                    { value: "c", text: "اللبيبدات المفسفرة / الكوليسترول" },
+                    { value: "d", text: "السنيرويدات / الكوليسترول" }
+                ],
+                hasImage: false
+            },
+            {
+                id: 16,
+                text: "المادة التي تصنع في الكبد وتدخل في تركيب الأغشبة البلازمية للخلاب الحيوانية هي وتعد مثال على بالترتيب:",
+                options: [
+                    { value: "a", text: "الكوليسترول / سنيرويدات" },
+                    { value: "b", text: "الكوليسترول / اللبيبدات المفسفرة" },
+                    { value: "c", text: "حمض البالميتك / سنيرويدات" },
+                    { value: "d", text: "حمض الأوليك / اللبيبدات المفسفرة" }
+                ],
+                hasImage: false
+            },
+            {
+                id: 17,
+                text: "من مكونات زيت التخيل وبعد مثلاً على بالترتيب:",
+                options: [
+                    { value: "a", text: "حمض الأوليك / حمض دفني غير مشبع" },
+                    { value: "b", text: "حمض البالميتك / حمض دفني مشبع" },
+                    { value: "c", text: "حمض البالميتك / حمض دفني غير مشبع" },
+                    { value: "d", text: "حمض الأوليك / حمض دفني مشبع" }
+                ],
+                hasImage: false
+            },
+            {
+                id: 18,
+                text: "يختلف ستيرويد عن اخر باختلاف:",
+                options: [
+                    { value: "a", text: "المجموعة الكيميائية المرتبطة بالحلقة الكربونية السداسية" },
+                    { value: "b", text: "المجموعة الكيميائية المرتبطة بالحلقة الكربونية الخماسية" },
+                    { value: "c", text: "عدد الحلقات الكربونية وترتيبها" },
+                    { value: "d", text: "شكل الحلقات الكربونية وترتيبها" }
+                ],
+                hasImage: false
+            },
+            {
+                id: 19,
+                text: "يمثل الشكل المجاور ونوع الرابطة س بالترتيب:",
+                options: [
+                    { value: "a", text: "دهن ثلاثي / رابطة بيتيدية" },
+                    { value: "b", text: "دهن ثلاثي / رابطة غلايكوسيدية" },
+                    { value: "c", text: "ليبيد مفسفر/ رابطة استرية" },
+                    { value: "d", text: "دهن ثلاثي / رابطة استرية" }
+                ],
+                hasImage: true
+            },
+            {
+                id: 20,
+                text: "يمثل الشكل المجاور والرمزين س و ص بالترتيب ما يلي:",
+                options: [
+                    { value: "a", text: "ليبيد مفسفر / رأس كاره للماء / ذيلان محيان للماء" },
+                    { value: "b", text: "ليبيد مفسفر / رأس محب للماء / ذيلان كار هان للماء" },
+                    { value: "c", text: "ليبيد مفسفر / رأس كاره للماء / ذيلان كار هان للماء" },
+                    { value: "d", text: "ليبيد مفسفر / رأس محب للماء / ذيلان محيان للماء" }
+                ],
+                hasImage: true
+            }
+        ];
+
+        // الإجابات الصحيحة
+        const correctAnswers = {
+            q1: "a",
+            q2: "a",
+            q3: "c",
+            q4: "a",
+            q5: "c",
+            q6: "a",
+            q7: "c",
+            q8: "a",
+            q9: "d",
+            q10: "a",
+            q11: "b",
+            q12: "c",
+            q13: "d",
+            q14: "b",
+            q15: "d",
+            q16: "a",
+            q17: "b",
+            q18: "a",
+            q19: "d",
+            q20: "b"
+        };
+
+        // عناصر DOM
+        const accessCodeInput = document.getElementById('access-code');
+        const startExamBtn = document.getElementById('start-exam');
+        const codeMessage = document.getElementById('code-message');
+        const examSection = document.getElementById('exam-section');
+        const questionContainer = document.getElementById('question-container');
+        const questionCounter = document.getElementById('question-counter');
+        const progressBar = document.getElementById('progress-bar');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const submitExamBtn = document.getElementById('submit-exam');
+        const resultsSection = document.getElementById('results-section');
+        const scoreValue = document.getElementById('score-value');
+        const answersBody = document.getElementById('answers-body');
+        const recommendationsText = document.getElementById('recommendations-text');
+        const restartExamBtn = document.getElementById('restart-exam');
+
+        // متغيرات الحالة
+        let currentQuestionIndex = 0;
+        let userAnswers = {};
+        let pastedImages = {};
+
+        // تحميل البيانات المحفوظة عند بدء التحميل
+        window.addEventListener('load', function() {
+            const savedAnswers = localStorage.getItem('userAnswers');
+            const savedImages = localStorage.getItem('pastedImages');
+            
+            if (savedAnswers) {
+                userAnswers = JSON.parse(savedAnswers);
+            }
+            
+            if (savedImages) {
+                pastedImages = JSON.parse(savedImages);
+            }
+            
+            // تحقق من وجود بيانات الصور في رابط URL
+            loadImagesFromURL();
+        });
+
+        // تحميل الصور من رابط URL
+        function loadImagesFromURL() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const imagesParam = urlParams.get('images');
+            
+            if (imagesParam) {
+                try {
+                    // فك تشفير الصور من Base64
+                    const decodedImages = JSON.parse(decodeURIComponent(imagesParam));
+                    pastedImages = decodedImages;
+                    localStorage.setItem('pastedImages', JSON.stringify(pastedImages));
+                } catch (e) {
+                    console.error('خطأ في تحميل الصور من الرابط:', e);
+                }
+            }
+        }
+
+        // تحديث رابط URL بالصور الحالية
+        function updateURLWithImages() {
+            const baseUrl = window.location.origin + window.location.pathname;
+            const imagesParam = encodeURIComponent(JSON.stringify(pastedImages));
+            const newUrl = `${baseUrl}?images=${imagesParam}`;
+            
+            // تحديث الرابط دون إعادة تحميل الصفحة
+            window.history.replaceState({}, document.title, newUrl);
+        }
+
+        // السماح بجميع الرموز التي تبدأ بـ ZARA200
+        startExamBtn.addEventListener('click', function() {
+            const code = accessCodeInput.value.trim();
+            
+            if (code.startsWith('ZARA200')) {
+                codeMessage.textContent = 'تم التحقق من الرمز بنجاح! يمكنك بدء الامتحان الآن.';
+                codeMessage.className = 'message success';
+                codeMessage.style.display = 'block';
+                
+                // إظهار قسم الامتحان
+                examSection.style.display = 'block';
+                
+                // إخفاء قسم الرمز
+                document.querySelector('.code-section').style.display = 'none';
+                
+                // عرض السؤال الأول
+                displayQuestion(currentQuestionIndex);
+                
+                // تحديث حالة أزرار التنقل
+                updateNavigationButtons();
+                
+                // إضافة مستمع الحدث للصق الصور
+                document.addEventListener('paste', handlePasteEvent);
+            } else {
+                codeMessage.textContent = 'الرمز غير صحيح! الرموز الصحيحة تبدأ بـ ZARA200 متبوعة بأي أرقام.';
+                codeMessage.className = 'message error';
+                codeMessage.style.display = 'block';
+            }
+        });
+
+        // عرض سؤال معين
+        function displayQuestion(index) {
+            const question = questions[index];
+            
+            let imageSection = '';
+            if (question.hasImage) {
+                const hasImage = pastedImages[`q${question.id}`];
+                const defaultImage = question.defaultImage;
+                
+                imageSection = `
+                    <div class="image-section">
+                        <p>لصق صورة السؤال هنا باستخدام Ctrl+V:</p>
+                        <div class="image-container" id="image-container-q${question.id}">
+                            ${hasImage ? 
+                                `<img class="question-image" id="image-q${question.id}" src="${hasImage}" alt="صورة السؤال ${question.id}">` : 
+                                (defaultImage ? 
+                                    `<img class="default-image" src="${defaultImage}" alt="صورة السؤال ${question.id}">` : 
+                                    '<p>لا توجد صورة مضافة</p>'
+                                )
+                            }
+                        </div>
+                        <p class="paste-instruction">يمكنك لصق صورة السؤال مباشرة باستخدام Ctrl+V</p>
+                    </div>
+                `;
+            }
+            
+            let optionsHTML = '';
+            question.options.forEach(option => {
+                const isSelected = userAnswers[`q${question.id}`] === option.value;
+                optionsHTML += `
+                    <label class="option ${isSelected ? 'selected' : ''}">
+                        <input type="radio" name="q${question.id}" value="${option.value}" ${isSelected ? 'checked' : ''}>
+                        <span>${option.text}</span>
+                    </label>
+                `;
+            });
+            
+            questionContainer.innerHTML = `
+                <div class="question-text">${question.id}. ${question.text}</div>
+                ${imageSection}
+                <div class="options">
+                    ${optionsHTML}
+                </div>
+            `;
+            
+            // تحديث عداد الأسئلة وشريط التقدم
+            questionCounter.textContent = `السؤال ${question.id} من ${questions.length}`;
+            updateProgressBar();
+            
+            // إضافة مستمعي الأحداث للخيارات
+            addOptionListeners();
+        }
+
+        // تحديث شريط التقدم
+        function updateProgressBar() {
+            const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+
+        // إضافة مستمعين للأحداث لخيارات الأسئلة
+        function addOptionListeners() {
+            const options = document.querySelectorAll('.option');
+            options.forEach(option => {
+                option.addEventListener('click', function() {
+                    const radio = this.querySelector('input[type="radio"]');
+                    radio.checked = true;
+                    
+                    // إزالة التحديد من جميع الخيارات في نفس السؤال
+                    const allOptions = document.querySelectorAll('.option');
+                    allOptions.forEach(opt => opt.classList.remove('selected'));
+                    
+                    // إضافة التحديد للخيار المختار
+                    this.classList.add('selected');
+                    
+                    // حفظ الإجابة
+                    const questionId = radio.name;
+                    userAnswers[questionId] = radio.value;
+                    
+                    // حفظ في localStorage
+                    localStorage.setItem('userAnswers', JSON.stringify(userAnswers));
+                });
+            });
+        }
+
+        // معالج حدث الصق للصور
+        function handlePasteEvent(e) {
+            const items = e.clipboardData.items;
+            for (let i = 0; i < items.length; i++) {
+                if (items[i].type.indexOf('image') !== -1) {
+                    const blob = items[i].getAsFile();
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const imageData = e.target.result;
+                        const currentQuestion = questions[currentQuestionIndex];
+                        if (currentQuestion.hasImage) {
+                            const imageContainer = document.getElementById(`image-container-q${currentQuestion.id}`);
+                            
+                            // استبدال محتوى حاوية الصورة
+                            imageContainer.innerHTML = `<img class="question-image" id="image-q${currentQuestion.id}" src="${imageData}" alt="صورة السؤال ${currentQuestion.id}">`;
+                            
+                            // حفظ الصورة
+                            pastedImages[`q${currentQuestion.id}`] = imageData;
+                            localStorage.setItem('pastedImages', JSON.stringify(pastedImages));
+                            
+                            // تحديث رابط URL
+                            updateURLWithImages();
+                        }
+                    };
+                    reader.readAsDataURL(blob);
+                    break;
+                }
+            }
+        }
+
+        // تحديث حالة أزرار التنقل
+        function updateNavigationButtons() {
+            prevBtn.disabled = currentQuestionIndex === 0;
+            nextBtn.disabled = currentQuestionIndex === questions.length - 1;
+            
+            if (currentQuestionIndex === questions.length - 1) {
+                nextBtn.style.display = 'none';
+                submitExamBtn.style.display = 'inline-block';
+            } else {
+                nextBtn.style.display = 'inline-block';
+                submitExamBtn.style.display = 'none';
+            }
+        }
+
+        // الانتقال إلى السؤال السابق
+        prevBtn.addEventListener('click', function() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                displayQuestion(currentQuestionIndex);
+                updateNavigationButtons();
+            }
+        });
+
+        // الانتقال إلى السؤال التالي
+        nextBtn.addEventListener('click', function() {
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                displayQuestion(currentQuestionIndex);
+                updateNavigationButtons();
+            }
+        });
+
+        // تقديم الإجابات
+        submitExamBtn.addEventListener('click', function() {
+            let score = 0;
+            
+            // جمع الإجابات وتقييمها
+            for (let i = 1; i <= questions.length; i++) {
+                const questionId = `q${i}`;
+                const userAnswer = userAnswers[questionId];
+                
+                if (userAnswer && userAnswer === correctAnswers[questionId]) {
+                    score++;
+                }
+            }
+            
+            // عرض النتائج
+            displayResults(score);
+        });
+
+        // عرض النتائج
+        function displayResults(score) {
+            // إخفاء قسم الامتحان
+            examSection.style.display = 'none';
+            
+            // إظهار قسم النتائج
+            resultsSection.style.display = 'block';
+            
+            // عرض الدرجة
+            scoreValue.textContent = `${score}/${questions.length}`;
+            
+            // ملء جدول النتائج
+            answersBody.innerHTML = '';
+            for (let i = 1; i <= questions.length; i++) {
+                const questionId = `q${i}`;
+                const userAnswer = userAnswers[questionId] || 'لم يتم الإجابة';
+                const correctAnswer = correctAnswers[questionId];
+                const isCorrect = userAnswer === correctAnswer;
+                
+                const row = document.createElement('tr');
+                row.className = isCorrect ? 'correct' : 'incorrect';
+                
+                row.innerHTML = `
+                    <td>${i}</td>
+                    <td>${userAnswer}</td>
+                    <td>${correctAnswer}</td>
+                    <td>${isCorrect ? '✓ صحيح' : '✗ خطأ'}</td>
+                `;
+                
+                answersBody.appendChild(row);
+            }
+            
+            // عرض التوصيات بناءً على الدرجة
+            let recommendations = '';
+            if (score >= 18) {
+                recommendations = 'ممتاز! لديك فهم قوي لمفاهيم الليبيدات والبروتينات. استمر في الدراسة بهذا المستوى الرائع.';
+            } else if (score >= 15) {
+                recommendations = 'جيد جداً! لديك فهم جيد للموضوع، لكن هناك بعض النقاط التي تحتاج إلى مراجعة. راجع الأسئلة التي أخطأت فيها.';
+            } else if (score >= 12) {
+                recommendations = 'مقبول! تحتاج إلى مراجعة بعض المفاهيم الأساسية. راجع دروس البروتينات والليبيدات بعناية.';
+            } else if (score >= 8) {
+                recommendations = 'ضعيف! تحتاج إلى دراسة شاملة للموضوع. ابدأ بمراجعة الأساسيات ثم تقدم إلى المفاهيم الأكثر تعقيداً.';
+            } else {
+                recommendations = 'ضعيف جداً! يجب أن تعيد دراسة الموضوع من البداية. راجع المفاهيم الأساسية للبروتينات والليبيدات بعناية.';
+            }
+            
+            recommendationsText.textContent = recommendations;
+        }
+
+        // إعادة الامتحان - الحفاظ على الصور
+        restartExamBtn.addEventListener('click', function() {
+            // إعادة تعيين الإجابات فقط (وليس الصور)
+            userAnswers = {};
+            currentQuestionIndex = 0;
+            
+            // مسح الإجابات فقط من localStorage
+            localStorage.removeItem('userAnswers');
+            
+            // إخفاء قسم النتائج
+            resultsSection.style.display = 'none';
+            
+            // إظهار قسم الرمز
+            document.querySelector('.code-section').style.display = 'block';
+            
+            // إعادة تعيين حقل الرمز
+            accessCodeInput.value = '';
+            codeMessage.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
